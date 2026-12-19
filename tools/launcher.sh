@@ -22,8 +22,11 @@ while true; do
 
 MCLOCKS_VER=$(mclocks_version)
 
+# Version goes in --backtitle (top-left of the screen): whiptail has no
+# footer option, and the title stays short and readable.
 CHOICE=$(whiptail \
-    --title "Application Launcher $VERSION ($DATE)" \
+    --backtitle "Application Launcher $VERSION ($DATE)" \
+    --title "Application Launcher" \
     --menu "Select application" \
     15 56 6 \
     yt-news "    YouTube New Channel Player" \

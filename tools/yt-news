@@ -22,7 +22,8 @@ EST_DATE=$(TZ='America/New_York' date +'%B %-d, %Y')
 while true; do
 
 INPUT=$(whiptail \
-    --title "Live News Launcher $VERSION ($DATE)" \
+    --backtitle "Live News Launcher $VERSION ($DATE)" \
+    --title "Live News Launcher" \
     --menu "Choose channel" \
     22 75 13 \
     "YTN Live"                               "KR" \

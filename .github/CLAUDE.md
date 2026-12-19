@@ -110,7 +110,7 @@ Theme selection priority: CLI arg > `mclocks.conf` `default_theme` > hardcoded d
 
 `@@VERSION@@` and `@@DATE@@` placeholders in `mclocks`, `mclocks.py`, `tools/launcher.sh` and `tools/yt-news` are replaced by the release workflow (`sed`) when a tag is pushed. `@@DATE@@` becomes the tagged commit's date (YYYY-MM-DD). Never edit the version or date manually.
 
-The two whiptail menus show their stamped version and date in the title; an unstamped repo copy shows `dev (unreleased)`. Their fallback checks match `@@*`, never the full placeholder, so the release `sed` cannot rewrite them. The Application Launcher also shows the installed mclocks version, read from `/usr/local/lib/mclocks/mclocks.py`.
+The two whiptail menus show their stamped version and date in the `--backtitle` (top-left of the screen; whiptail has no footer option); an unstamped repo copy shows `dev (unreleased)`. Their fallback checks match `@@*`, never the full placeholder, so the release `sed` cannot rewrite them. The Application Launcher also shows the installed mclocks version, read from `/usr/local/lib/mclocks/mclocks.py`.
 
 `launcher.sh` and `yt-news` are attached to each release but are **not** installed by `install.sh` (they are specific to this Pi setup). Install them manually from `releases/latest/download/` into `/usr/local/bin/`.
 
