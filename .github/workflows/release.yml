@@ -6,9 +6,10 @@
 #    git push origin v1.0.0
 #
 #  This workflow will automatically:
-#    1. Stamp the version into mclocks and mclocks.py
+#    1. Stamp the version and date into mclocks, mclocks.py and tools/ scripts
 #    2. Create a GitHub Release
-#    3. Attach mclocks, mclocks.py, mclocks_splash.txt, and all fonts as release assets
+#    3. Attach mclocks, mclocks.py, launcher.sh, yt-news, mclocks_splash.txt,
+#       and all fonts as release assets
 # ==============================================================================
 
 name: Release
@@ -28,12 +29,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Stamp version into scripts
+      - name: Stamp version and date into scripts
         run: |
-          sed "s/@@VERSION@@/${{ github.ref_name }}/" mclocks > /tmp/mclocks
-          chmod +x /tmp/mclocks
-          sed "s/@@VERSION@@/${{ github.ref_name }}/" mclocks.py > /tmp/mclocks.py
-          chmod +x /tmp/mclocks.py
+          # Release date = the tagged commit's date in the committer's time zone (YYYY-MM-DD).
+          DATE=$(git log -1 --format=%cd --date=short)
+          for f in mclocks mclocks.py tools/launcher.sh tools/yt-news; do
+            sed -e "s/@@VERSION@@/${{ github.ref_name }}/g" -e "s/@@DATE@@/$DATE/g" "$f" > "/tmp/$(basename "$f")"
+            chmod +x "/tmp/$(basename "$f")"
+          done
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -43,6 +46,8 @@ jobs:
           files: |
             /tmp/mclocks
             /tmp/mclocks.py
+            /tmp/launcher.sh
+            /tmp/yt-news
             mclocks_splash.txt
             mclocks.conf
             fonts/JetBrainsMono-Regular.ttf

@@ -1,5 +1,5 @@
 #!/bin/bash
-# mclocks @@VERSION@@
+# mclocks @@VERSION@@ (@@DATE@@)
 # A pygame-based multi-timezone world clock for Raspberry Pi displays
 #
 # Usage: mclocks [2|4] [theme]

@@ -30,6 +30,7 @@ import configparser
 import pathlib
 
 VERSION = "@@VERSION@@"
+RELEASE_DATE = "@@DATE@@"   # Release date (YYYY-MM-DD), stamped with VERSION by release.yml
 
 # --- BASE CONFIGURATION ---
 WIDTH, HEIGHT = 800, 480    # Standard Raspberry Pi display size (5")
@@ -442,7 +443,7 @@ class MClockPane:
         surface.blit(date_surf, (info_x + name_surf.get_width() + div_surf.get_width(), self.info_y))
 
 def usage():
-    print(f"mclocks {VERSION} - Multi-timezone world clock for Raspberry Pi displays.", file=sys.stderr)
+    print(f"mclocks {VERSION} ({RELEASE_DATE}) - Multi-timezone world clock for Raspberry Pi displays.", file=sys.stderr)
     print( "Copyright (c) 2026 Yu-Sung Chang. Released under the MIT License.", file=sys.stderr)
     print(file=sys.stderr)
     print( "Usage: mclocks.py [MODE] [THEME] [OPTIONS]", file=sys.stderr)
@@ -472,7 +473,7 @@ def main():
     args = sys.argv[1:]
 
     if any(a in ('-v', '--version') for a in args):
-        print(f"mclocks {VERSION}")
+        print(f"mclocks {VERSION} ({RELEASE_DATE})")
         sys.exit(0)
 
     if any(a in ('-h', '--help') for a in args):

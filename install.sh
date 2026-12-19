@@ -24,6 +24,10 @@ FONT_DIR="$LIB_DIR/fonts"
 
 BASE_URL="https://github.com/$REPO/releases/latest/download"
 
+# Board name, used for the RPi 2 note at the end. Empty on macOS and non-Pi
+# Linux; it must always be set because `set -u` aborts on undefined variables.
+MODEL=$(tr -d '\0' 2>/dev/null < /proc/device-tree/model || echo "")
+
 echo "Installing mclocks to $BIN_DIR and $LIB_DIR..."
 echo ""
 
